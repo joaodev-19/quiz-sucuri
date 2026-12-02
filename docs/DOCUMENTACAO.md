@@ -52,7 +52,7 @@ apps/
       banco/
         conexao.ts        ← abre o banco e cria as tabelas
         criar-tabelas.ts  ← o SQL das tabelas e das regras
-        popular.ts        ← coloca temas de exemplo
+        popular.ts        ← coloca temas e perguntas de exemplo
       rotas/
         ajudantes.ts      ← funções usadas por todas as rotas
         temas.ts          ← rotas de temas
@@ -169,7 +169,7 @@ Regras da `validar()`:
 | Tornar um campo obrigatório | a lista `CAMPOS_OBRIGATORIOS` em `perguntas.ts` |
 | Criar uma rota nova | uma função no arquivo da rota + uma linha em `index.ts` |
 | Mudar uma regra do banco | `criar-tabelas.ts` (e apagar o `quiz.sqlite` para recriar) |
-| Mudar os temas de exemplo | a lista em `popular.ts` |
+| Mudar os temas e perguntas de exemplo | a lista em `popular.ts` |
 | Mudar como o quiz corrige | `corrigir()` em `quiz.ts` |
 | Mudar a porta | variável `PORT` (padrão 3333) |
 
