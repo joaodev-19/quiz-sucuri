@@ -4,10 +4,6 @@
   "workspaces": {
     "": {
       "name": "quiz-web",
-      "dependencies": {
-        "bootstrap": "^5.3.9",
-        "react-bootstrap": "^2.10.10",
-      },
     },
     "apps/api": {
       "name": "api",
@@ -24,8 +20,10 @@
       "dependencies": {
         "@quiz/tipos": "workspace:*",
         "axios": "^1.21.1",
+        "bootstrap": "^5.3.9",
         "lucide-react": "^1.86.0",
         "react": "^19.3.1",
+        "react-bootstrap": "^2.10.10",
         "react-dom": "^19.3.1",
         "react-router-dom": "^7.18.7",
       },

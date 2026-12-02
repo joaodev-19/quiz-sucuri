@@ -8,9 +8,5 @@
     "dev:web": "bun run --filter web dev",
     "banco:popular": "bun run --filter api banco:popular",
     "test": "bun run --filter api test"
-  },
-  "dependencies": {
-    "bootstrap": "^5.3.9",
-    "react-bootstrap": "^2.10.10"
   }
 }

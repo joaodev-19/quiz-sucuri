@@ -3,9 +3,9 @@ import type { Tema } from '@quiz/tipos'
 import TemaModal from '../components/TemaModal'
 import BotaoRemover from '../components/BotaoRemover'
 import { Button } from 'react-bootstrap'
-import { isAxiosError } from 'axios'
 
 import { api } from '../services/api'
+import { mensagemErro } from '../services/mensagemErro'
 
 function Temas() {
   const [temas, setTemas] = useState<Tema[]>([]);
@@ -26,15 +26,7 @@ function Temas() {
       await api.delete(`/temas/${tema.id}`)
       setTemas(atual => atual.filter(item => item.id !== tema.id))
     } catch (problema) {
-      const mensagem = isAxiosError<{ erro?: unknown }>(problema)
-        ? problema.response?.data?.erro
-        : undefined
-
-      setErroRemocao(
-        typeof mensagem === 'string' && mensagem.trim()
-          ? mensagem
-          : 'Não foi possível remover o tema. Tente novamente.'
-      )
+      setErroRemocao(mensagemErro(problema, 'Não foi possível remover o tema. Tente novamente.'))
     } finally {
       setRemovendoId(null)
     }
@@ -46,8 +38,8 @@ function Temas() {
         const response = await api.get<Tema[]>('/temas')
 
         setTemas(response.data)
-      } catch {
-        setErro('Não foi possível carregar os temas.')
+      } catch (problema) {
+        setErro(mensagemErro(problema, 'Não foi possível carregar os temas.'))
       } finally {
         setLoading(false)
       }

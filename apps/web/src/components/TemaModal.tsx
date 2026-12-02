@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { isAxiosError } from 'axios'
 import { Modal, Button, Form } from 'react-bootstrap'
 
 import type { Tema } from '@quiz/tipos'
 import { api } from '../services/api'
+import { mensagemErro } from '../services/mensagemErro'
 
 interface Props {
   show: boolean
@@ -48,15 +48,7 @@ export default function TemaModal({
       onClose()
 
     } catch (problema) {
-      const mensagem = isAxiosError<{ erro?: unknown }>(problema)
-        ? problema.response?.data?.erro
-        : undefined
-
-      setErro(
-        typeof mensagem === 'string' && mensagem.trim()
-          ? mensagem
-          : 'Não foi possível cadastrar o tema.'
-      )
+      setErro(mensagemErro(problema, 'Não foi possível cadastrar o tema.'))
     } finally {
       setSalvando(false)
     }
